@@ -4,10 +4,35 @@ set -euo pipefail
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 src="$repo/home"
 dst="${HOME:?}"
+skip_file="$repo/link-skip.$(uname | tr '[:upper:]' '[:lower:]')"
+backup="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/backup/$(date +%Y%m%d-%H%M%S)"
+
+skipped() {
+  local rel="$1" s
+  [ -f "$skip_file" ] || return 1
+  while IFS= read -r s; do
+    case "$s" in
+      '' | \#*) ;;
+      */) case "$rel" in "$s"*) return 0 ;; esac ;;
+      *) [ "$rel" = "$s" ] && return 0 ;;
+    esac
+  done < "$skip_file"
+  return 1
+}
 
 link_rel() {
   local rel="$1"
+  if skipped "$rel"; then
+    echo "skipped $rel"
+    return
+  fi
   mkdir -p "$dst/$(dirname "$rel")"
+  # ln -sfn won't replace a real directory (it links inside it), and replacing a real file loses it
+  if [ -e "$dst/$rel" ] && [ ! -L "$dst/$rel" ]; then
+    mkdir -p "$backup/$(dirname "$rel")"
+    mv "$dst/$rel" "$backup/$rel"
+    echo "backed up $rel to $backup/"
+  fi
   ln -sfn "$src/$rel" "$dst/$rel"
   echo "linked $rel"
 }

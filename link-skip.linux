@@ -1,0 +1,8 @@
+# Paths under home/ that bin/link skips on Linux. A trailing / skips everything under it.
+Library/
+.config/iterm2/
+.config/karabiner/
+.config/fish/conf.d/macos.fish
+.docker/config.json
+.zshrc
+.zshenv
