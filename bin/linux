@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Linux counterpart to bin/bootstrap's brew bundle + mise install + bin/macos.
+bin="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+"$bin/role" >/dev/null
+
+"$bin/arch-install"
+mise install

@@ -7,6 +7,10 @@ role="$("$repo/bin/role")"
 
 "$repo/bin/link"
 
+if [ "$(uname)" != Darwin ]; then
+  exec "$repo/bin/linux"
+fi
+
 if [ "$role" = client ]; then
   brew bundle --file "$repo/Brewfile.client"
 else
@@ -15,6 +19,4 @@ fi
 
 mise install
 
-if [ "$(uname)" = Darwin ]; then
-  "$repo/bin/macos" "$@"
-fi
+"$repo/bin/macos" "$@"

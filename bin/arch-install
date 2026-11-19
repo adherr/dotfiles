@@ -4,4 +4,5 @@ set -euo pipefail
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 mapfile -t packages < <(grep -v '^#' "$repo/pacman.txt" | grep -v '^[[:space:]]*$')
 
+[ ${#packages[@]} -gt 0 ] || { echo "pacman.txt lists no packages" >&2; exit 1; }
 paru -S --needed "${packages[@]}"
