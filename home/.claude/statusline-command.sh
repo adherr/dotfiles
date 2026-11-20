@@ -44,7 +44,7 @@ if [ -n "$five_hour_used" ] && [ -n "$five_hour_resets" ]; then
   else
     usage_color='\033[0;32m'   # green
   fi
-  reset_time=$(date -j -f "%s" "$five_hour_resets" "+%H:%M" 2>/dev/null)
+  reset_time=$(date -d "@$five_hour_resets" "+%H:%M" 2>/dev/null || date -j -f "%s" "$five_hour_resets" "+%H:%M" 2>/dev/null)
   left+=" $(printf "${usage_color}${five_hour_used_int}%%\033[0m")"
   if [ -n "$reset_time" ]; then
     left+="$(printf "\033[2m → ${reset_time}\033[0m")"
@@ -76,7 +76,7 @@ if [ -n "$git_branch" ] && command -v gh > /dev/null 2>&1; then
   pr_cache_max_age=60
   pr_cache_age=9999
   if [ -f "$pr_cache" ]; then
-    pr_cache_age=$(( $(date +%s) - $(stat -f %m "$pr_cache" 2>/dev/null || echo 0) ))
+    pr_cache_age=$(( $(date +%s) - $(stat -c %Y "$pr_cache" 2>/dev/null || stat -f %m "$pr_cache" 2>/dev/null || echo 0) ))
   fi
   if [ "$pr_cache_age" -ge "$pr_cache_max_age" ]; then
     ( cd "$git_dir" && (timeout 3 gh pr view --json number,url,isDraft 2>/dev/null || echo '{}') > "${pr_cache}.tmp" && mv "${pr_cache}.tmp" "$pr_cache" ) > /dev/null 2>&1 &
