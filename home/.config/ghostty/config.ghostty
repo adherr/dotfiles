@@ -11,3 +11,5 @@ shell-integration = fish
 macos-option-as-alt = true
 keybind = shift+page_up=scroll_page_up
 keybind = shift+page_down=scroll_page_down
+# untracked per-machine overrides (e.g. font-size for a lower-DPI screen); loaded last, so it wins
+config-file = ?~/.config/ghostty/local.ghostty
