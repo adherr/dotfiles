@@ -73,6 +73,7 @@ xorg-setxkbmap            # [optional: X server depends on it anyway] set keyboa
 xorg-xwininfo             # [optional] show X window info
 xorg-xdpyinfo             # [optional] show X display info
 xf86-video-nouveau        # [test removing: modesetting usually does better] X driver for NVIDIA (built-in modesetting may suffice)
+mesa-utils                # [keep] glxinfo/eglinfo, for testing new Mesa against the pin
 # nouveau-fw                # [optional: AUR; only for NVIDIA video decode] NVIDIA firmware for nouveau video decoding
 i3-wm                     # [keep] tiling window manager (includes i3-dmenu-desktop)
 # i3blocks                # [drop] i3bar status blocks — bar uses i3status
