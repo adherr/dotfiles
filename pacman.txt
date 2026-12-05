@@ -153,7 +153,7 @@ docker-compose            # [keep] multi-container Docker apps
 # nginx                   # [drop] web server
 # mariadb                 # [drop] MySQL-compatible database
 claude-code               # [keep] Claude Code CLI
-pandoc-cli                # [keep] document format converter
+pandoc-bin                # [keep: AUR] document format converter (prebuilt; pandoc-cli drags in ~236 haskell packages)
 texlive-basic             # [optional: TeX Live is ~1-2 GB; keep if you write LaTeX] TeX Live - Essential programs and files
 texlive-latexextra        # [optional] TeX Live - LaTeX additional packages
 texlive-pictures          # [optional] TeX Live - Graphics, pictures, diagrams
