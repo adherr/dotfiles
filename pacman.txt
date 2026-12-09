@@ -203,6 +203,7 @@ ddrescue                  # [keep: tiny rescue tool] GNU data recovery tool
 testdisk                  # [keep: tiny rescue tool] partition recovery + PhotoRec
 # woeusb                    # [optional: AUR] make Windows USB installers
 isoimagewriter            # [optional: overlaps woeusb/dd] write ISO images to USB
+ncdu                      # [keep: you're always out of space] terminal disk usage browser (prebuilt; works on the console)
 # qdirstat                  # [dropped: slow AUR build every release] disk usage visualizer
 
 # =====================================================================
