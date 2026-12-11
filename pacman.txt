@@ -107,6 +107,7 @@ font-manager              # [keep: browse/compare fonts, exact family names] fon
 fish                      # [keep] friendly interactive shell (Ghostty, tmux)
 starship                  # [keep] cross-shell prompt for astronauts
 ghostty                   # [keep] terminal (runs on the NVIDIA GPU here)
+kitty                     # [keep] terminal (GL 3.3, so no Mesa override); replacing ghostty + alacritty
 alacritty                 # [keep for now: drop once you're fully on Ghostty] GPU terminal (zsh)
 tmux                      # [keep] Terminal multiplexer
 zsh                       # [keep] Z shell (Alacritty)
