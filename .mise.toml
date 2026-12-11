@@ -3,7 +3,7 @@ description = "Record this machine's role (pass -- --role full|client), pin this
 run = "bin/init"
 
 [tasks.bootstrap]
-description = "New-machine setup for this machine's role: link, brew bundle (Brewfile or Brewfile.client), mise install, macos. Extra args go to the macos task"
+description = "New-machine setup for this machine's role: link, then on macOS brew bundle (Brewfile or Brewfile.client), mise install, macos (extra args go to the macos task); on Linux the linux task"
 run = "bin/bootstrap"
 
 [tasks."brewfile-dump"]
@@ -21,6 +21,10 @@ run = "bin/unlink"
 [tasks.macos]
 description = "Run every macOS-only setup script for this machine's role (macos-defaults, ghostty-terminfo-install, plexmono-install; full machines also get tableplus-defaults, sudo-touchid, cups-defaults). Pass --with-ssh-keys to also run ssh-keys-new-machine, --with-printers to also add the home-LAN network printers"
 run = "bin/macos"
+
+[tasks.linux]
+description = "Linux setup: arch-install (pacman.txt via paru), then mise install"
+run = "bin/linux"
 
 [tasks.tableplus-defaults]
 description = "Disable TablePlus auto-update checks"

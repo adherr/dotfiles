@@ -1,5 +1,253 @@
-# One package per line, installed via `paru -S --needed`. Lines starting
-# with # and blank lines are ignored. Populate from the Arch box with:
-#   paru -Qqe > pacman.txt
-# then prune anything that's a dependency rather than something you
-# actually chose to install.
+# One package per line, installed via `paru -S --needed`. Blank lines and
+# comments (whole-line or trailing) are ignored.
+
+# --- System, boot, filesystems
+base                      # [keep: REQUIRED. pulls in systemd-sysvcompat (/sbin/init), coreutils, etc.] minimal Arch install
+base-devel                # [keep: AUR builds need it] makepkg toolchain (gcc, make, …) for AUR builds
+linux                     # [keep] Linux kernel and modules
+linux-firmware            # [keep] Firmware files for Linux - Default set
+intel-ucode               # [keep] Microcode update files for Intel CPUs
+grub                      # [keep: boots Windows 7 via 40_custom] GNU GRand Unified Bootloader (2)
+btrfs-progs               # [keep: root fs] Btrfs filesystem utilities
+# cryptsetup                # [drop: no LUKS here; systemd pulls it in anyway] dm-crypt/LUKS disk encryption
+# lvm2                      # [drop: no LVM volumes] Logical Volume Manager 2 utilities
+dosfstools                # [keep: EFI/USB sticks] DOS filesystem utilities
+# exfat-utils               # [swap→exfatprogs: maintained tools for the kernel exFAT driver] Utilities for exFAT file system
+exfatprogs # already swapped
+ntfs-3g                   # [keep: ~/shared and the Windows 7 partition are NTFS] NTFS FUSE driver
+cifs-utils                # [optional: only for the tuna mounts, and tuna has been off for 7 years] CIFS filesystem user-space tools
+nfs-utils                 # [optional: only for NFS mounts] Support programs for Network File Systems
+# mdadm                     # [drop: no RAID] software RAID management
+parted                    # [keep] partition editor
+man-db                    # [keep] utility for reading man pages
+man-pages                 # [keep] Linux man pages
+sudo                      # [keep] Give certain users the ability to run some commands as root
+plocate                   # [keep] fast `locate` file search
+pkgfile                   # [keep] find which repo package provides a file/command
+pacman-contrib            # [keep] pacman extras: paccache, pacdiff, checkupdates
+paru                      # [keep] Feature packed AUR helper
+logrotate                 # [optional: nginx/mariadb logs; journald covers the rest] Rotates system logs automatically
+acpid                     # [keep: /etc/acpi rules handle your volume, mute and brightness keys] ACPI event daemon (lid, power button)
+# tp_smapi                  # [drop: kernel thinkpad_acpi already exposes charge thresholds here] ThinkPad SMAPI kernel modules (battery thresholds)
+acpilight                 # [keep: xbacklight for the acpid brightness script] xbacklight replacement (screen brightness)
+e2fsprogs                 # [keep] Ext2/3/4 filesystem utilities
+usbutils                  # [keep] collection of USB tools to query connected USB devices
+unzip                     # [keep] For extracting and viewing files in .zip archives
+zip                       # [keep] Compressor/archiver for creating and modifying zipfiles
+
+# --- Networking
+openssh                   # [keep: sshd is enabled] SSH client and server
+dhcpcd                    # [keep: your active DHCP client] DHCP client
+# netctl                    # [drop: not enabled; dhcpcd + wpa_supplicant do networking] profile-based network manager
+wpa_supplicant            # [keep: enabled for wlp3s0] WPA wifi authentication
+iw                        # [keep] wireless device CLI
+nftables                  # [keep: enabled firewall] firewall
+nss-mdns                  # [keep: avahi is enabled] .local hostname resolution (mDNS)
+bind                      # [keep: dig/nslookup live here now] DNS tools: dig, nslookup (plus the BIND server)
+inetutils                 # [keep] hostname, ftp, telnet, etc.
+openbsd-netcat            # [keep] netcat (nc)
+ndisc6                    # [optional] IPv6 diagnostics (rdisc6, ndisc6)
+# openconnect               # [optional: only if a VPN needs it] Cisco AnyConnect-compatible VPN client
+# mosh-git                  # [swap→mosh: official, prebuilt] mobile shell (SSH that survives disconnects), git build
+# wol                       # [optional] wake-on-LAN sender
+nmap                      # [keep] Utility for network discovery and security auditing
+tcpdump                   # [keep] Powerful command-line packet analyzer
+iftop                     # [optional] Display bandwidth usage on an interface
+wireshark-qt             # [swap→wireshark-qt: official, prebuilt; git build is slow] packet analyzer, git build (slow AUR build; official: wireshark-qt)
+rsync                     # [keep] fast and versatile file copying tool for remote and local files
+# rclone                    # [optional] rsync for cloud storage
+wget                      # [keep] download files from the web
+# samba                     # [drop: server isn't enabled] SMB file server and client tools
+ipmitool                    # for tuna
+ipmiview
+
+# --- Desktop: X11 / i3
+xorg-server               # [keep] Xorg X server
+xorg-xinit                # [keep: startx] X.Org initialisation program
+xorg-xrandr               # [keep] CLI for monitor layout (RandR)
+xorg-xinput               # [optional] configure input devices
+xorg-xprop                # [optional] show X window properties (for i3 rules)
+xorg-xev                  # [optional] show X key/mouse events
+xorg-xset                 # [optional] X user prefs (DPMS, key repeat)
+xorg-setxkbmap            # [optional: X server depends on it anyway] set keyboard layout
+xorg-xwininfo             # [optional] show X window info
+xorg-xdpyinfo             # [optional] show X display info
+xf86-video-nouveau        # [test removing: modesetting usually does better] X driver for NVIDIA (built-in modesetting may suffice)
+mesa-utils                # [keep] glxinfo/eglinfo, for testing new Mesa against the pin
+# nouveau-fw                # [optional: AUR; only for NVIDIA video decode] NVIDIA firmware for nouveau video decoding
+i3-wm                     # [keep] tiling window manager (includes i3-dmenu-desktop)
+# i3blocks                # [drop] i3bar status blocks — bar uses i3status
+# i3lock                  # [drop] screen locker — xscreensaver locks
+i3status                  # [keep: your bar] i3bar status line
+dmenu                     # [keep] X menu, used by i3-dmenu-desktop ($mod+d)
+# j4-dmenu-desktop        # [drop] .desktop launcher for dmenu — i3-dmenu-desktop ships with i3-wm
+dunst                     # [keep] notification daemon (started in ~/.xinitrc)
+# libnotify               # [drop] notify-send and notification library — dependency of signal, vlc, etc.
+# arandr                    # [optional] GUI for xrandr monitor layout
+# feh                     # [drop] image viewer / wallpaper setter — nothing uses it
+maim                      # [keep] screenshots (i3 Print bindings)
+xdotool                   # [keep] X automation (active window for screenshots)
+xclip                     # [keep] X clipboard CLI (screenshot to clipboard)
+xscreensaver              # [keep: replaces the AUR arch-logo build] screen saver and locker
+pavucontrol               # [keep] PulseAudio volume mixer GUI
+pulseaudio                # [keep: pipewire-pulse is the modern swap, not urgent] sound server
+pulseaudio-ctl            # [keep: acpid volume/mute key scripts call it] volume control from shell/keys
+# zenity                  # [drop] GTK dialogs from shell scripts — nothing uses it
+
+# --- Fonts
+noto-fonts-cjk            # [keep: big, but browsers need CJK glyphs] Noto Chinese/Japanese/Korean fonts
+noto-fonts-emoji          # [keep] Noto color emoji font
+ttf-liberation            # [keep: web/doc metric fonts] Arial/Times/Courier metric-compatible fonts
+ttf-inconsolata           # [optional: unused by your configs] Inconsolata monospace font
+otf-plex-mono-git         # [keep if you want Emacs ligatures; else official ttf-ibm-plex] IBM Plex Mono, ligatured (Emacs font)
+ttf-ibmplex-mono-nerd     # [keep: Ghostty font] BlexMono Nerd Font (Ghostty font)
+font-manager              # [keep: browse/compare fonts, exact family names] font management app for GTK
+
+# --- Shell & terminal
+fish                      # [keep] friendly interactive shell (Ghostty, tmux)
+starship                  # [keep] cross-shell prompt for astronauts
+ghostty                   # [keep] terminal (runs on the NVIDIA GPU here)
+alacritty                 # [keep for now: drop once you're fully on Ghostty] GPU terminal (zsh)
+tmux                      # [keep] Terminal multiplexer
+zsh                       # [keep] Z shell (Alacritty)
+oh-my-zsh-git                      # [transitional: old ~/.zshrc loads it; drop when the dotfiles zsh setup lands] oh-my-zsh framework
+zsh-theme-powerlevel10k-git        # [transitional: old ~/.zshrc prompt; drop when the dotfiles zsh setup lands] powerlevel10k zsh theme
+ttf-meslo-nerd-font-powerlevel10k  # [transitional: Alacritty font; drop with Alacritty] MesloLGS NF
+fzf                       # [keep] Command-line fuzzy finder
+zoxide                    # [keep] smarter cd command for your terminal
+direnv                    # [keep] shell extension that manages your environment
+# bat                     # [drop] Cat clone with syntax highlighting and git integration
+# fd                      # [drop] Simple, fast and user-friendly alternative to find
+ripgrep                   # [keep] fast grep (rg)
+# the_silver_searcher     # [drop] fast grep (ag)
+btop                      # [keep] system resource monitor
+# htop                    # [drop] Interactive process viewer
+iotop                     # [optional] View I/O usage of processes
+# pspg                    # [drop] pager for tabular data (psql)
+less                      # [keep] terminal based program for viewing text files
+vim                       # [keep] Vi Improved
+nano
+mise                      # [keep] dev tool version manager (node, ruby)
+socat                     # [keep] socket relay; Claude Code sandbox needs it
+bubblewrap                # [keep] unprivileged sandbox; Claude Code sandbox
+
+# --- Dev
+git                       # [keep] git
+github-cli                # [keep] GitHub CLI
+emacs                     # [keep] Emacs
+aspell-en                 # [keep: Emacs spelling] English dictionary for aspell
+# global                  # [drop] GNU Global source tagging (gtags)
+gdb                       # [optional] GNU Debugger
+cmake                     # [optional] cross-platform open-source make system
+docker                    # [keep: enabled] containers
+docker-buildx             # [keep] Docker BuildKit plugin
+docker-compose            # [keep] multi-container Docker apps
+# elixir                  # [drop] Elixir language (system install)
+# elixir-ls               # [drop] Elixir language server
+# nodejs-lts-jod          # [drop] Node.js LTS (Jod)
+# prettier                # [drop] opinionated code formatter
+# chruby                  # [drop] switch Ruby versions (pre-mise)
+# ruby-install            # [drop] build Rubies (pre-mise)
+# php                     # [drop] PHP
+# php-fpm                 # [drop] PHP FastCGI for nginx
+# nginx                   # [drop] web server
+# mariadb                 # [drop] MySQL-compatible database
+claude-code               # [keep] Claude Code CLI
+pandoc-bin                # [keep: AUR] document format converter (prebuilt; pandoc-cli drags in ~236 haskell packages)
+texlive-basic             # [optional: TeX Live is ~1-2 GB; keep if you write LaTeX] TeX Live - Essential programs and files
+texlive-latexextra        # [optional] TeX Live - LaTeX additional packages
+texlive-pictures          # [optional] TeX Live - Graphics, pictures, diagrams
+texlive-fontsextra        # [optional: largest TeX piece] TeX Live - Additional fonts
+jq                        # [keep: mise hook] JSON CLI (mise ruby-lsp hook)
+
+# --- Apps
+1password                 # [keep] Password manager and secure wallet
+1password-cli             # [keep] 1Password command line tool
+firefox                   # [keep] Firefox
+tor-browser-bin
+links
+# chromium                  # [pick: three browsers here] Chromium
+google-chrome             # [pick: AUR, but prebuilt] Google Chrome
+signal-desktop            # [keep] Signal messenger
+# libreoffice-fresh         # [optional: large] LibreOffice, latest branch
+# evince                    # [pick one: evince or qpdfview] PDF/document viewer
+qpdfview                  # [pick one: evince or qpdfview] tabbed PDF viewer
+gimp                      # [optional] GNU Image Manipulation Program
+inkscape                  # [optional] Professional vector graphics editor
+krita                     # [optional] painting program
+darktable                 # [pick: overlaps rawtherapee] raw photo editor/organizer
+rawtherapee               # [pick: overlaps darktable] raw photo processor
+digikam                   # [optional] photo library manager
+
+dcraw
+hugin                     # [optional] panorama stitcher
+imv                       # [keep] image viewer (X11/Wayland)
+fbida                     # same, but no X
+vlc                       # [keep] Free and open source cross-platform multimedia player and framework
+vlc-plugins-all           # [optional: plain vlc covers most formats] all VLC plugins
+qbittorrent               # [optional] BitTorrent client
+qbittorrent-nox
+dropbox                   # [keep: ~/Dropbox is in use] Dropbox sync client
+tableplus                 # [optional: Linux build is still "Alpha"] database GUI
+bambustudio-bin           # [pick: overlaps orca-slicer] Bambu Lab 3D printer slicer
+# orca-slicer-bin           # [pick: overlaps bambustudio] 3D printer slicer (Bambu Studio fork)
+uhk-agent-appimage        # [keep if you still use the UHK] Ultimate Hacking Keyboard configurator
+# arduino                   # [optional: legacy 1.x IDE] Arduino IDE (legacy 1.x)
+# android-tools             # [optional] Android platform tools
+# android-udev              # [optional] udev rules for Android devices (adb)
+cups                      # [keep if you print] printing system
+cups-pdf                  # [optional] PDF printer for cups
+hplip                     # [keep if the printer is HP] HP printer drivers
+sane                      # [keep if you scan] scanner support
+ddrescue                  # [keep: tiny rescue tool] GNU data recovery tool
+testdisk                  # [keep: tiny rescue tool] partition recovery + PhotoRec
+# woeusb                    # [optional: AUR] make Windows USB installers
+isoimagewriter            # [optional: overlaps woeusb/dd] write ISO images to USB
+ncdu                      # [keep: you're always out of space] terminal disk usage browser (prebuilt; works on the console)
+# qdirstat                  # [dropped: slow AUR build every release] disk usage visualizer
+
+# =====================================================================
+# Probably drop: delete this whole section, or move lines up to keep them.
+# =====================================================================
+
+# Already pulled in by `base`/`base-devel`; explicit only because of an old install
+# bash bzip2 coreutils diffutils file filesystem findutils gawk gcc gcc-libs gettext glibc grep gzip
+# iproute2 iputils licenses pciutils procps-ng psmisc sed shadow systemd-sysvcompat tar util-linux which
+# autoconf automake binutils bison fakeroot flex groff libtool m4 make patch pkgconf texinfo perl
+
+# Replaced today by 1Password / no longer used by the zsh setup
+# keychain
+# powerline-fonts-git awesome-terminal-fonts-patched ttf-consolas-powerline lastpass-cli lssecret-git
+
+# Firmware for hardware this laptop doesn't have (mkinitcpio "possibly missing firmware" silencers)
+# aic94xx-firmware ast-firmware linux-firmware-qlogic upd72020x-fw wd719x-firmware
+
+# Other terminals and browsers
+# gnome-terminal terminator terminology rxvt-unicode st xterm luit elinks qutebrowser
+# torsocks
+
+# Wayland experiment you backed out of
+# sway xorg-xwayland qt5-wayland
+
+# Whole groups installed at once; nothing you use asks for these explicitly
+# qt4 (dead upstream)
+# qt5-3d qt5-canvas3d qt5-charts qt5-connectivity qt5-datavis3d qt5-doc qt5-examples qt5-gamepad
+# qt5-graphicaleffects qt5-imageformats qt5-multimedia qt5-networkauth qt5-quickcontrols
+# qt5-quickcontrols2 qt5-remoteobjects qt5-script qt5-scxml qt5-serialbus qt5-serialport qt5-speech
+# qt5-tools qt5-translations qt5-virtualkeyboard qt5-websockets qt5-webview qt5-x11extras
+# texlive-bibtexextra texlive-formatsextra texlive-games texlive-humanities texlive-mathscience
+# texlive-music texlive-publishers texlive-pstricks
+# xorg-bdftopcf xorg-docs xorg-font-util xorg-fonts-100dpi xorg-fonts-75dpi xorg-fonts-encodings
+# xorg-iceauth xorg-mkfontscale xorg-server-common xorg-server-devel xorg-server-xephyr
+# xorg-server-xnest xorg-server-xvfb xorg-sessreg xorg-smproxy xorg-x11perf xorg-xcmsdb
+# xorg-xcursorgen xorg-xdriinfo xorg-xfontsel xorg-xgamma xorg-xhost xorg-xkbcomp xorg-xkbevd
+# xorg-xkbutils xorg-xkill xorg-xlsatoms xorg-xlsclients xorg-xpr xorg-xrefresh xorg-xsetroot
+# xorg-xvinfo xorg-xwd xorg-xwud xf86-video-vesa
+
+# Odds and ends that look stale or one-off
+# paru-debug hawck-git fortune-mod-calvin fortune-mod-confucius fortune-mod-firefly
+# fortune-mod-limericks fortune-mod-starwars luv-icon-theme-git gtk2fontsel
+# mplayer  geeqie xpdf shotwell scribus openslide python-lxml python-pygments highlight
+# source-highlight wtf gphotos-uploader-cli dropbox-cli at dialog
+# s-nail fcgi psutils hyphen-en ex-vi-compat jfsutils reiserfsprogs xfsprogs mtools
+# sysfsutils device-mapper pkgtools gnome-screenshot

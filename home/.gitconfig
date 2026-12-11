@@ -24,6 +24,10 @@
 [rerere]
 	enabled = true
 	autoupdate = true
+[pull]
+	rebase = true
+[init]
+	defaultBranch = main
 [rebase]
 	autoSquash = true
 	updateRefs = true
