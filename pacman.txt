@@ -72,7 +72,7 @@ xorg-xset                 # [optional] X user prefs (DPMS, key repeat)
 xorg-setxkbmap            # [optional: X server depends on it anyway] set keyboard layout
 xorg-xwininfo             # [optional] show X window info
 xorg-xdpyinfo             # [optional] show X display info
-xf86-video-nouveau        # [test removing: modesetting usually does better] X driver for NVIDIA (built-in modesetting may suffice)
+# xf86-video-nouveau        # [dropped 2026-12-11: built-in modesetting drives both GPUs, incl. the NVIDIA mini-DP] X driver for NVIDIA
 mesa-utils                # [keep] glxinfo/eglinfo, for testing new Mesa against the pin
 # nouveau-fw                # [optional: AUR; only for NVIDIA video decode] NVIDIA firmware for nouveau video decoding
 i3-wm                     # [keep] tiling window manager (includes i3-dmenu-desktop)
