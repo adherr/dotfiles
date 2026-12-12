@@ -189,7 +189,7 @@ vlc-plugins-all           # [optional: plain vlc covers most formats] all VLC pl
 qbittorrent               # [optional] BitTorrent client
 qbittorrent-nox
 dropbox                   # [keep: ~/Dropbox is in use] Dropbox sync client
-tableplus                 # [optional: Linux build is still "Alpha"] database GUI
+# tableplus                 # [dropped 2026-12-12: no spare license seat for this machine] database GUI
 bambustudio-bin           # [pick: overlaps orca-slicer] Bambu Lab 3D printer slicer
 # orca-slicer-bin           # [pick: overlaps bambustudio] 3D printer slicer (Bambu Studio fork)
 uhk-agent-appimage        # [keep if you still use the UHK] Ultimate Hacking Keyboard configurator
