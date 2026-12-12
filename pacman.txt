@@ -192,7 +192,7 @@ dropbox                   # [keep: ~/Dropbox is in use] Dropbox sync client
 # tableplus                 # [dropped 2026-12-12: no spare license seat for this machine] database GUI
 bambustudio-bin           # [pick: overlaps orca-slicer] Bambu Lab 3D printer slicer
 # orca-slicer-bin           # [pick: overlaps bambustudio] 3D printer slicer (Bambu Studio fork)
-uhk-agent-appimage        # [keep if you still use the UHK] Ultimate Hacking Keyboard configurator
+# uhk-agent-appimage        # [dropped 2026-12-12: not using the UHK with this laptop] Ultimate Hacking Keyboard configurator
 # arduino                   # [optional: legacy 1.x IDE] Arduino IDE (legacy 1.x)
 # android-tools             # [optional] Android platform tools
 # android-udev              # [optional] udev rules for Android devices (adb)
