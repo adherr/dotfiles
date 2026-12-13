@@ -1,10 +1,7 @@
 # uniquify PATH
 typeset -U -g PATH path
-# add non-linked homebrew packages to override system packages
-path=( $(brew --prefix)/opt/curl/bin $(brew --prefix)/opt/python/libexec/bin $(brew --prefix)/bin $path )
-# Android studio
-android_path=$HOME/Library/Android/sdk
-path=( $android_path/platform-tools $android_path/emulator $path )
+# tracked OS/tool fragments (conf.d/macos.zsh is skipped on Linux by bin/link)
+for f in ~/.config/zsh/conf.d/*.zsh(N); do source $f; done
 # my stuff
 path=( $HOME/bin $HOME/.local/bin $path )
 
@@ -56,20 +53,10 @@ bindkey "^[B" emacs-backward-word
 # ZLE widgets (~30 lines, char-scanning); not built in. Punctuation boundaries
 # above are enough for now.
 
-# Use 1password ssh-agent
-[[ -S ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock ]] && export SSH_AUTH_SOCK=~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
-
-# 1Password CLI uses Touch ID
-OP_BIOMETRIC_UNLOCK_ENABLED=true
-
-# Preferred editor for local and remote sessions
-if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='emacs'
-elif [[ $(uname) == "Darwin" ]]; then
-  export EDITOR='emacs --no-desktop'
-else
-  export EDITOR='emacs -n'
-fi
+# empty ALTERNATE_EDITOR: emacsclient starts a daemon if none is running
+export EDITOR='emacsclient -c'
+export VISUAL=$EDITOR
+export ALTERNATE_EDITOR=''
 
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
@@ -91,24 +78,6 @@ e() {
   fi
 }
 
-# Copy an image file to the macOS clipboard (so you can paste into Slack, etc.)
-# Source - https://stackoverflow.com/a/30578507
-# Posted by Mark Setchell, modified by community. See post 'Timeline' for change history
-# Retrieved 2026-06-02, License - CC BY-SA 3.0
-pbcopyimage() {
-  local file=${1:?usage: pbcopyimage <image-file>}
-  file=${file:A}                       # resolve to an absolute path (AppleScript needs one)
-  [[ -r $file ]] || { print -u2 "pbcopyimage: cannot read: $file"; return 1 }
-  local class
-  case ${file:l} in
-    *.png)        class='«class PNGf»' ;;
-    *.gif)        class='GIF picture'  ;;
-    *.tif|*.tiff) class='TIFF picture' ;;
-    *)            class='JPEG picture' ;;   # jpg/jpeg and anything else
-  esac
-  osascript -e "set the clipboard to (read (POSIX file \"$file\") as $class)"
-}
-
 # tmux
 alias tmux='TERM=xterm-256color tmux'
 
@@ -119,9 +88,6 @@ alias be='bundle exec'
 alias drmi='docker rmi $(docker images -f dangling=true -q)'
 alias drmc='docker rm $(docker ps -a -f status=exited -q)'
 alias dc='docker compose'
-alias brew-upgrade='brew update && brew upgrade --yes'
-# npm globals are mise-managed, not brew-managed; keep them out of brew bundle dump
-export HOMEBREW_BUNDLE_DUMP_NO_NPM=1
 
 # colorize commands as they are typed
 # source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
@@ -146,15 +112,8 @@ export ERL_AFLAGS="-kernel shell_history enabled -kernel shell_history_file_byte
 # Direnv
 command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 
-# iTerm2 on mac OS
-# enable shell integration
-source ~/.config/iterm2/iterm2_shell_integration.`basename $SHELL`
-
 # starship prompt
 eval "$(starship init zsh)"
-
-# heroku autocomplete setup
-HEROKU_AC_ZSH_SETUP_PATH=$HOME/Library/Caches/heroku/autocomplete/zsh_setup && test -f $HEROKU_AC_ZSH_SETUP_PATH && source $HEROKU_AC_ZSH_SETUP_PATH;
 
 # Set up fzf key bindings and fuzzy completion.
 # 2>/dev/null silences fzf's harmless "can't change option: zle" — its init

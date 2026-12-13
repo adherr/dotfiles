@@ -3,6 +3,5 @@ Library/
 .config/iterm2/
 .config/karabiner/
 .config/fish/conf.d/macos.fish
+.config/zsh/conf.d/macos.zsh
 .docker/config.json
-.zshrc
-.zshenv

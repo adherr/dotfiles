@@ -9,6 +9,11 @@ set -g fish_greeting
 # settings.json env values don't expand ~/$HOME, so this can't live there
 set -gx CLAUDE_CODE_TMPDIR $HOME/src/claude-tmp
 
+# empty ALTERNATE_EDITOR: emacsclient starts a daemon if none is running
+set -gx EDITOR 'emacsclient -c'
+set -gx VISUAL $EDITOR
+set -gx ALTERNATE_EDITOR ''
+
 # Default autosuggestion color is too close to normal text brightness to read
 # as "ghost text" (looks like it's already typed). Dim it to base16 Tomorrow's
 # base03 (comment color, matches Ghostty's `theme = Tomorrow`) and italicize.
@@ -24,6 +29,10 @@ if status is-interactive
     mise activate fish | source
     zoxide init fish --cmd cd | source
     fzf --fish | source
+
+    abbr -a en 'emacsclient -n'
+    abbr -a ecn 'emacsclient -n -c'
+    abbr -a ec 'emacsclient -c'
 
     function e
         set -q argv[1]; or set argv .
