@@ -25,7 +25,7 @@ sudo                      # [keep] Give certain users the ability to run some co
 plocate                   # [keep] fast `locate` file search
 pkgfile                   # [keep] find which repo package provides a file/command
 pacman-contrib            # [keep] pacman extras: paccache, pacdiff, checkupdates
-paru                      # [keep] Feature packed AUR helper
+paru-bin                  # [keep: AUR] Feature packed AUR helper (prebuilt; paru builds with Rust)
 logrotate                 # [optional: nginx/mariadb logs; journald covers the rest] Rotates system logs automatically
 acpid                     # [keep: /etc/acpi rules handle your volume, mute and brightness keys] ACPI event daemon (lid, power button)
 # tp_smapi                  # [drop: kernel thinkpad_acpi already exposes charge thresholds here] ThinkPad SMAPI kernel modules (battery thresholds)
