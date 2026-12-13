@@ -111,8 +111,8 @@ kitty                     # [keep] terminal (GL 3.3, so no Mesa override); repla
 alacritty                 # [keep for now: drop once you're fully on Ghostty] GPU terminal (zsh)
 tmux                      # [keep] Terminal multiplexer
 zsh                       # [keep] Z shell (Alacritty)
-oh-my-zsh-git                      # [transitional: old ~/.zshrc loads it; drop when the dotfiles zsh setup lands] oh-my-zsh framework
-zsh-theme-powerlevel10k-git        # [transitional: old ~/.zshrc prompt; drop when the dotfiles zsh setup lands] powerlevel10k zsh theme
+# oh-my-zsh-git                      # [dropped 2026-12-12: repo zsh config + starship replaced them] oh-my-zsh framework
+# zsh-theme-powerlevel10k-git        # [dropped 2026-12-12: repo zsh config + starship replaced them] powerlevel10k zsh theme
 ttf-meslo-nerd-font-powerlevel10k  # [transitional: Alacritty font; drop with Alacritty] MesloLGS NF
 fzf                       # [keep] Command-line fuzzy finder
 zoxide                    # [keep] smarter cd command for your terminal
