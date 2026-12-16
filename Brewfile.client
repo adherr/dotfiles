@@ -63,3 +63,5 @@ cask "font-iosevka-term-nerd-font"
 cask "font-symbols-only-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# GPU-based terminal emulator
+cask "kitty"
