@@ -9,6 +9,9 @@ set -g fish_greeting
 # settings.json env values don't expand ~/$HOME, so this can't live there
 set -gx CLAUDE_CODE_TMPDIR $HOME/src/claude-tmp
 
+# Claude only sets TMPDIR for sandboxed commands; keep unsandboxed ones in sync
+set -q CLAUDE_TMPDIR; and set -gx TMPDIR $CLAUDE_TMPDIR
+
 # empty ALTERNATE_EDITOR: emacsclient starts a daemon if none is running
 set -gx EDITOR 'emacsclient -c'
 set -gx VISUAL $EDITOR

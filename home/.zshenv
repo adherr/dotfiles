@@ -11,4 +11,7 @@ export _ZO_DOCTOR=0
 # settings.json env values don't expand ~/$HOME, so this can't live there
 export CLAUDE_CODE_TMPDIR="$HOME/src/claude-tmp"
 
+# Claude only sets TMPDIR for sandboxed commands; keep unsandboxed ones in sync
+[[ -n $CLAUDE_TMPDIR ]] && export TMPDIR="$CLAUDE_TMPDIR"
+
 for f in ~/.config/zsh/env.d/*.zsh(N); do source $f; done
