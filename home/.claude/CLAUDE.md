@@ -6,6 +6,14 @@ When you need to read a dependency's source code, clone it to `~/src/deps/` inst
 
 Don't `find`/`grep`/`ls` rooted at `/` or `~` — triggers macOS TCC prompts. Scope to a known dir (project root, `~/src`, etc.).
 
+# Emacs
+
+To read or act on Emacs state (buffers, `*scratch*`, open files), use the IDE tools — `mcp__ide__executeCode` to eval elisp, `mcp__emacs-tools__*` for project info and xref — not `emacsclient`.
+
+# Shell tools
+
+The GNU tools from Homebrew (`gsed`, `ggrep`, `gfind`, `gxargs`) are installed; use one when it avoids a BSD pitfall (`sed -i ''`, missing `grep -P`), otherwise the default is fine. Quote globs in arguments (zsh errors on unmatched ones), and give every recursive search a fixed, absolute root, never one computed from a variable that might be empty.
+
 # Markdown
 
 Don't hard-wrap prose in markdown files. Each paragraph or list item is one line; let the editor soft-wrap.
@@ -26,6 +34,10 @@ When I go AFK I often leave agents running, and the **1Password fingerprint prom
 # Git: upstream ≠ push target (magit)
 
 My branches often have `@{upstream}` on a merge target (e.g. `origin/main`) but push to their own same-named branch. Upstream only drives pull/ahead-behind, never where a push lands — don't warn that a push could clobber the upstream branch. (Verified: a naked CLI `git push` here just refuses; it never writes to main.) Check `@{push}` if unsure.
+
+# Pull requests open as drafts
+
+Open every pull request I ask you to create as a draft (`gh pr create --draft`) so I can review it first. Don't mark one ready for review unless I say so.
 
 # PR descriptions
 
