@@ -2274,7 +2274,7 @@
                 },
                 {
                   "keyActionType": "playMacro",
-                  "macroIndex": 1,
+                  "macroIndex": 0,
                   "macroArguments": [],
                   "b": 255,
                   "g": 255,
@@ -4547,7 +4547,7 @@
                 },
                 {
                   "keyActionType": "playMacro",
-                  "macroIndex": 1,
+                  "macroIndex": 0,
                   "macroArguments": [],
                   "b": 255,
                   "g": 255,
@@ -7286,7 +7286,7 @@
                 },
                 {
                   "keyActionType": "playMacro",
-                  "macroIndex": 1,
+                  "macroIndex": 0,
                   "macroArguments": [],
                   "b": 255,
                   "g": 255,
@@ -7990,30 +7990,6 @@
     }
   ],
   "macros": [
-    {
-      "isLooped": true,
-      "isPrivate": true,
-      "name": "Go to UHK site in browser",
-      "macroActions": [
-        {
-          "macroActionType": "key",
-          "action": "tap",
-          "type": "basic",
-          "scancode": 15,
-          "modifierMask": 1
-        },
-        {
-          "macroActionType": "text",
-          "text": "https://ultimatehackingkeyboard.com"
-        },
-        {
-          "macroActionType": "key",
-          "action": "tap",
-          "type": "basic",
-          "scancode": 40
-        }
-      ]
-    },
     {
       "isLooped": false,
       "isPrivate": true,
