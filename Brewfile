@@ -284,6 +284,8 @@ cask "iterm2"
 cask "karabiner-elements"
 # Display key code, unicode value and modifier keys state for any key combination
 cask "key-codes"
+# GPU-based terminal emulator
+cask "kitty"
 # Kubernetes IDE
 cask "lens"
 # Screen and video recording software

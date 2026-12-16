@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Ghostty and kitty ship their terminfo entries inside the app bundle but never
+# install them user-wide. Without them, anything that opens a raw tty outside
+# the terminal's own env (e.g. `emacsclient -t` against a GUI-started daemon)
+# fails with "Terminal type xterm-ghostty/xterm-kitty is not defined".
+sources=(
+  /Applications/Ghostty.app/Contents/Resources/terminfo
+  /Applications/kitty.app/Contents/Resources/kitty/terminfo
+)
+
+mkdir -p ~/.terminfo
+for src in "${sources[@]}"; do
+  if [ ! -d "$src" ]; then
+    echo "skipping $src (not installed)" >&2
+    continue
+  fi
+  for dir in "$src"/*/; do
+    cp -R "${dir%/}" ~/.terminfo/
+  done
+  echo "installed terminfo from $src"
+done

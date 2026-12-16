@@ -17,7 +17,7 @@ done
 
 "$bin/macos-defaults"
 "$bin/1password-agent-link"
-"$bin/ghostty-terminfo-install"
+"$bin/terminfo-install"
 "$bin/plexmono-install"
 
 if [ "$role" = full ]; then

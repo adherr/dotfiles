@@ -23,7 +23,7 @@ description = "Remove dotfiles symlinks from $HOME"
 run = "bin/unlink"
 
 [tasks.macos]
-description = "Run every macOS-only setup script for this machine's role (macos-defaults, 1password-agent-link, ghostty-terminfo-install, plexmono-install; full machines also get tableplus-defaults, sudo-touchid, cups-defaults). Pass --with-ssh-keys to also run ssh-keys-new-machine, --with-printers to also add the home-LAN network printers"
+description = "Run every macOS-only setup script for this machine's role (macos-defaults, 1password-agent-link, terminfo-install, plexmono-install; full machines also get tableplus-defaults, sudo-touchid, cups-defaults). Pass --with-ssh-keys to also run ssh-keys-new-machine, --with-printers to also add the home-LAN network printers"
 run = "bin/macos"
 
 [tasks.linux]
@@ -62,6 +62,6 @@ run = "bin/arch-install"
 description = "Enable Touch ID for sudo via /etc/pam.d/sudo_local, with pam_reattach so it also works inside tmux"
 run = "bin/sudo-touchid"
 
-[tasks."ghostty-terminfo-install"]
-description = "Install Ghostty's terminfo entry into ~/.terminfo"
-run = "bin/ghostty-terminfo-install"
+[tasks."terminfo-install"]
+description = "Install Ghostty and kitty terminfo entries into ~/.terminfo"
+run = "bin/terminfo-install"
