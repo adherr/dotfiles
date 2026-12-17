@@ -23,6 +23,10 @@
       "~/Screenshots"
     ]
   },
+  "worktree": {
+    "baseRef": "fresh"
+  },
+  "enableWorkflows": true,
   "workflowKeywordTriggerEnabled": false,
   "statusLine": {
     "type": "command",
@@ -39,7 +43,8 @@
     "han-planning@han": true,
     "han-coding@han": true,
     "han-github@han": true,
-    "han-reporting@han": true
+    "han-reporting@han": true,
+    "cloudflare@cloudflare": true
   },
   "extraKnownMarketplaces": {
     "cloudflare": {
@@ -86,9 +91,11 @@
   "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,
   "autoUpdatesChannel": "latest",
+  "tui": "default",
+  "timeFormat": "24-hour",
   "theme": "auto",
   "editorMode": "normal",
   "keybindingFlavor": "readline",
   "autoCompactEnabled": false,
-  "tui": "default"
+  "fileCheckpointingEnabled": false
 }
