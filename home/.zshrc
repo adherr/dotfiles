@@ -112,6 +112,9 @@ export ERL_AFLAGS="-kernel shell_history enabled -kernel shell_history_file_byte
 # Direnv
 command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 
+# mise; before starship/fzf/zoxide, which come from mise on some machines
+eval "$(mise activate zsh)"
+
 # starship prompt
 eval "$(starship init zsh)"
 
@@ -131,9 +134,6 @@ alias jj='zi'
 
 # nix devenv
 command -v devenv >/dev/null && eval "$(devenv hook zsh)"
-
-# mise
-eval "$(mise activate zsh)"
 
 # untracked per-machine/per-client config, never committed
 for f in ~/.config/zsh/local.d/*.zsh(N); do source $f; done

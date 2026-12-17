@@ -23,10 +23,11 @@ if status is-interactive
     # macOS paths and the 1Password agent are in conf.d/macos.fish
     fish_add_path -gm $HOME/bin $HOME/.local/bin $HOME/.docker/bin
 
+    # before starship/zoxide/fzf: on some machines those come from mise
+    mise activate fish | source
     starship init fish | source
     type -q direnv; and direnv hook fish | source
     type -q devenv; and devenv hook fish | source
-    mise activate fish | source
     zoxide init fish --cmd cd | source
     fzf --fish | source
 
