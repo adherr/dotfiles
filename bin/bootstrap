@@ -6,6 +6,7 @@ repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 role="$("$repo/bin/role")"
 
 "$repo/bin/link"
+"$repo/bin/ssh-include"
 
 if [ "$(uname)" != Darwin ]; then
   exec "$repo/bin/linux"

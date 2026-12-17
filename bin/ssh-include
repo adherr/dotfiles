@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ~/.ssh/config stays untracked (tools and client hosts write to it); tracked hosts live in
+# ~/.ssh/config.d/. Include must come first: after a Host block it only applies inside it.
+config="$HOME/.ssh/config"
+line='Include ~/.ssh/config.d/*'
+
+mkdir -p "$HOME/.ssh"
+chmod 700 "$HOME/.ssh"
+touch "$config"
+chmod 600 "$config"
+
+if grep -qxF "$line" "$config"; then
+  echo "~/.ssh/config already includes config.d"
+  exit 0
+fi
+
+{ printf '%s\n\n' "$line"; cat "$config"; } > "$config.tmp"
+mv "$config.tmp" "$config"
+chmod 600 "$config"
+echo "Added '$line' to the top of ~/.ssh/config"

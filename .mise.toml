@@ -14,6 +14,10 @@ run = "bin/brewfile-dump"
 description = "Symlink dotfiles from ./home into $HOME"
 run = "bin/link"
 
+[tasks."ssh-include"]
+description = "Make the untracked ~/.ssh/config start with an Include of the tracked ~/.ssh/config.d/"
+run = "bin/ssh-include"
+
 [tasks.unlink]
 description = "Remove dotfiles symlinks from $HOME"
 run = "bin/unlink"

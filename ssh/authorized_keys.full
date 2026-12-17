@@ -1,0 +1,3 @@
+# Keys allowed to log into personal machines (cod, the router, Macs running sshd).
+# Only keys held in 1Password: never client-machine keys, never keys stored on disk.
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIElFkYvXvMl01wMipFix4fo8JCRskiIr74vZUkJpaUPR personal-ssh
