@@ -2,6 +2,9 @@
 typeset -U -g PATH path
 # tracked OS/tool fragments (conf.d/macos.zsh is skipped on Linux by bin/link)
 for f in ~/.config/zsh/conf.d/*.zsh(N); do source $f; done
+# 1Password SSH agent (on macOS, bin/1password-agent-link puts the socket here)
+[[ -S ~/.1password/agent.sock ]] && export SSH_AUTH_SOCK=~/.1password/agent.sock
+
 # my stuff
 path=( $HOME/bin $HOME/.local/bin $path )
 

@@ -6,9 +6,6 @@ path=( $(brew --prefix)/opt/curl/bin $(brew --prefix)/opt/python/libexec/bin $(b
 android_path=$HOME/Library/Android/sdk
 path=( $android_path/platform-tools $android_path/emulator $path )
 
-# Use 1password ssh-agent
-[[ -S ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock ]] && export SSH_AUTH_SOCK=~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
-
 # 1Password CLI uses Touch ID
 OP_BIOMETRIC_UNLOCK_ENABLED=true
 

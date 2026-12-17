@@ -16,6 +16,7 @@ for arg in "$@"; do
 done
 
 "$bin/macos-defaults"
+"$bin/1password-agent-link"
 "$bin/ghostty-terminfo-install"
 "$bin/plexmono-install"
 

@@ -23,12 +23,16 @@ description = "Remove dotfiles symlinks from $HOME"
 run = "bin/unlink"
 
 [tasks.macos]
-description = "Run every macOS-only setup script for this machine's role (macos-defaults, ghostty-terminfo-install, plexmono-install; full machines also get tableplus-defaults, sudo-touchid, cups-defaults). Pass --with-ssh-keys to also run ssh-keys-new-machine, --with-printers to also add the home-LAN network printers"
+description = "Run every macOS-only setup script for this machine's role (macos-defaults, 1password-agent-link, ghostty-terminfo-install, plexmono-install; full machines also get tableplus-defaults, sudo-touchid, cups-defaults). Pass --with-ssh-keys to also run ssh-keys-new-machine, --with-printers to also add the home-LAN network printers"
 run = "bin/macos"
 
 [tasks.linux]
 description = "Linux setup: arch-install (pacman.txt via paru), then mise install"
 run = "bin/linux"
+
+[tasks."1password-agent-link"]
+description = "Symlink ~/.1password/agent.sock (the Linux socket path) to the macOS 1Password SSH agent socket"
+run = "bin/1password-agent-link"
 
 [tasks.tableplus-defaults]
 description = "Disable TablePlus auto-update checks"

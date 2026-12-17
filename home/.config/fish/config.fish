@@ -20,8 +20,11 @@ set -gx ALTERNATE_EDITOR ''
 set -g fish_color_autosuggestion 969896 --italics
 
 if status is-interactive
-    # macOS paths and the 1Password agent are in conf.d/macos.fish
+    # macOS paths are in conf.d/macos.fish
     fish_add_path -gm $HOME/bin $HOME/.local/bin $HOME/.docker/bin
+
+    # on macOS, bin/1password-agent-link puts the socket here
+    test -S ~/.1password/agent.sock; and set -gx SSH_AUTH_SOCK ~/.1password/agent.sock
 
     # before starship/zoxide/fzf: on some machines those come from mise
     mise activate fish | source
