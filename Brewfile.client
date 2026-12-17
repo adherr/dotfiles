@@ -57,6 +57,8 @@ cask "claude-code@latest"
 # GNU Emacs text editor with patches
 cask "d12frosted/emacs-plus/emacs-plus-app"
 cask "font-blex-mono-nerd-font"
+# Iosevka Term Nerd Font; Emacs fallback for media symbols (init.el)
+cask "font-iosevka-term-nerd-font"
 cask "font-symbols-only-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
