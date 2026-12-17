@@ -1,7 +1,7 @@
 tap "andrewherr/tableplus", File.expand_path("homebrew-tableplus", __dir__), trusted: { casks: ["tableplus-licensed"] }
-tap "d12frosted/emacs-plus", trusted: true
 tap "hashicorp/tap", trusted: true
 tap "heroku/brew", trusted: true
+tap "jimeh/emacs-builds", trusted: true
 # Run your GitHub Actions locally
 brew "act"
 # General-purpose data compression with high compression ratio
@@ -252,8 +252,8 @@ cask "discord"
 cask "docker-desktop"
 # Client for the Dropbox cloud storage service
 cask "dropbox"
-# GNU Emacs text editor with patches
-cask "d12frosted/emacs-plus/emacs-plus-app"
+# GNU Emacs text editor
+cask "jimeh/emacs-builds/emacs-app"
 # Web browser
 cask "firefox"
 # Clipboard manager for developers
