@@ -1,0 +1,3 @@
+# Paths under home/ that bin/link skips on client (client-owned) machines. A trailing / skips everything under it.
+.ssh/config.d/personal
+.ssh/personal.pub

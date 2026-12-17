@@ -4,19 +4,21 @@ set -euo pipefail
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 src="$repo/home"
 dst="${HOME:?}"
-skip_file="$repo/link-skip.$(uname | tr '[:upper:]' '[:lower:]')"
+skip_files=("$repo/link-skip.$(uname | tr '[:upper:]' '[:lower:]')" "$repo/link-skip.$("$repo/bin/role")")
 backup="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/backup/$(date +%Y%m%d-%H%M%S)"
 
 skipped() {
-  local rel="$1" s
-  [ -f "$skip_file" ] || return 1
-  while IFS= read -r s; do
-    case "$s" in
-      '' | \#*) ;;
-      */) case "$rel" in "$s"*) return 0 ;; esac ;;
-      *) [ "$rel" = "$s" ] && return 0 ;;
-    esac
-  done < "$skip_file"
+  local rel="$1" f s
+  for f in "${skip_files[@]}"; do
+    [ -f "$f" ] || continue
+    while IFS= read -r s; do
+      case "$s" in
+        '' | \#*) ;;
+        */) case "$rel" in "$s"*) return 0 ;; esac ;;
+        *) [ "$rel" = "$s" ] && return 0 ;;
+      esac
+    done < "$f"
+  done
   return 1
 }
 
