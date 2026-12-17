@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+# Update everything on this machine: casks/formulae in local (non-GitHub) taps, then Homebrew,
+# mise, and App Store apps. Keeps going past a failed step and reports the failures at the end.
+failed=()
+step() {
+  echo
+  echo "==> $1"
+  shift
+  "$@" || failed+=("$*")
+}
+
+bump_local_taps() {
+  local tap name kind version
+  # local taps have no remote, or a file path remote (e.g. a tap that lives in this repo)
+  brew tap-info --installed --json |
+    jq -r '.[] | select(.remote == null or (.remote | test("^(/|file:)"))) | .name' |
+    while read -r tap; do
+      brew livecheck --tap "$tap" --newer-only --quiet --json |
+        jq -r '.[] | select(.version.outdated) | "\(if .cask then "cask" else "formula" end) \(.cask // .formula) \(.version.latest)"' |
+        while read -r kind name version; do
+          echo "$tap/$name -> $version"
+          brew "bump-$kind-pr" --write-only --commit --version "$version" "$tap/$name"
+        done
+    done
+}
+
+update_mise() {
+  # Homebrew updates a brew-installed mise; otherwise mise updates itself
+  brew list --formula mise >/dev/null 2>&1 || mise self-update --yes
+  mise upgrade --yes
+}
+
+step "brew update" brew update
+step "bump casks/formulae in local taps" bump_local_taps
+step "brew upgrade" brew upgrade --yes
+step "brew autoremove + cleanup" sh -c 'brew autoremove && brew cleanup'
+step "mise" update_mise
+if command -v mas >/dev/null; then
+  step "App Store" mas upgrade
+fi
+
+echo
+if [ ${#failed[@]} -eq 0 ]; then
+  echo "All updated."
+else
+  printf 'Failed: %s\n' "${failed[@]}" >&2
+  exit 1
+fi

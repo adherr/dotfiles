@@ -6,6 +6,10 @@ ruby = "4"
 prettier = "3"
 "npm:@earendil-works/pi-coding-agent" = "latest"
 
+[tasks.update]
+description = "Update everything: bump local-tap casks/formulae to upstream, brew update/upgrade/autoremove/cleanup, mise self-update/upgrade, App Store apps"
+run = "{{env.HOME}}/dotfiles/bin/update"
+
 [tasks."emacs-packages-update"]
 description = "Pull and rebuild all straight.el packages (restart Emacs and verify before freezing)"
 run = "{{env.HOME}}/dotfiles/bin/emacs-packages-update"
