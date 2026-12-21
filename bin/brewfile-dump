@@ -13,7 +13,10 @@ brew bundle dump --force --file "$repo/Brewfile"
 # dump writes local taps as absolute paths; keep them relative to the repo
 sed -i '' "s|\"$repo/\([^\"]*\)\"|File.expand_path(\"\1\", __dir__)|" "$repo/Brewfile"
 
-if ! brew bundle check --no-upgrade --file "$repo/Brewfile.client" >/dev/null; then
+shared="$(mktemp)"
+trap 'rm -f "$shared"' EXIT
+grep -v '# client-only$' "$repo/Brewfile.client" > "$shared"
+if ! brew bundle check --no-upgrade --file "$shared" >/dev/null; then
   echo "Warning: Brewfile.client lists packages not installed here:" >&2
-  brew bundle check --no-upgrade --verbose --file "$repo/Brewfile.client" >&2 || true
+  brew bundle check --no-upgrade --verbose --file "$shared" >&2 || true
 fi

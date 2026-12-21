@@ -1,5 +1,5 @@
-# Hand-curated: what a client-owned terminal host needs. Must stay a subset of Brewfile (mise run brewfile-dump checks).
-tap "jimeh/emacs-builds", trusted: true
+# Hand-curated: what a client-owned terminal host needs. Must stay a subset of Brewfile (mise run brewfile-dump checks), except lines marked "# client-only".
+tap "d12frosted/emacs-plus", trusted: true # client-only
 # Spell checker with better logic than ispell
 brew "aspell"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -54,9 +54,8 @@ brew "uv"
 brew "zoxide"
 # Terminal-based AI coding assistant
 cask "claude-code@latest"
-# Emacs: jimeh/emacs-builds, not emacs-plus (see AGENTS.md). Fully qualified: homebrew/cask has its own emacs-app.
-# GNU Emacs text editor
-cask "jimeh/emacs-builds/emacs-app"
+# Emacs: emacs-plus, not jimeh/emacs-builds, which isn't notarized so client Macs won't run it (see AGENTS.md)
+cask "d12frosted/emacs-plus/emacs-plus-app" # client-only
 cask "font-blex-mono-nerd-font"
 # Iosevka Term Nerd Font; Emacs fallback for media symbols (init.el)
 cask "font-iosevka-term-nerd-font"
