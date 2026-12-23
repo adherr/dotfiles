@@ -11,6 +11,17 @@ defaults write -g com.apple.keyboard.fnState -bool true
 # iTerm2's session/scrollback restore to work.
 defaults write -g NSQuitAlwaysKeepsWindows -bool true
 
+# Leave typed text alone (System Settings > Keyboard > Input Sources > Edit).
+for key in \
+  NSAutomaticSpellingCorrectionEnabled \
+  WebAutomaticSpellingCorrectionEnabled \
+  NSAutomaticCapitalizationEnabled \
+  NSAutomaticInlinePredictionEnabled \
+  NSSmartReplyEnabled \
+  NSAutomaticPeriodSubstitutionEnabled; do
+  defaults write -g "$key" -bool false
+done
+
 # Read iTerm2 prefs from the linked ~/.config/iterm2 plist (quit iTerm2 first,
 # or it writes its cached prefs back over these).
 defaults write com.googlecode.iterm2 PrefsCustomFolder -string "$HOME/.config/iterm2"
